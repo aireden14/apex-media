@@ -139,24 +139,35 @@ html, body {
   flex-direction: column;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   html, body {
     padding: 0;
+    margin: 0;
+    height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     background: var(--bg-app);
     background-image: none;
+    overflow: hidden;
   }
   .device-shell {
     max-width: 100%;
     height: 100vh;
+    height: 100dvh;
     border-radius: 0;
     border: none;
     box-shadow: none;
   }
-  .device-status-bar, .device-dynamic-island {
-    display: none;
-  }
   .device-screen-scroll {
     padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .mobile-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -165,7 +176,7 @@ html, body {
   overflow-y: auto;
   scrollbar-width: none;
   padding-top: 0;
-  padding-bottom: 74px; /* Clearance for Bottom Bar */
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); /* Clearance for Bottom Bar */
 }
 
 .device-screen-scroll::-webkit-scrollbar {

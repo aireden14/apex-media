@@ -499,22 +499,21 @@ textarea.form-control {
 }
 
 /* ==========================================================================
-   PHOTO 1: Bottom Navigation Bar (Strict Horizontal Alignment)
+   PHOTO 1: Bottom Navigation Bar (Safari Safe Area & Strict Alignment)
    ========================================================================== */
 .mobile-bottom-bar {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 68px;
+  min-height: 66px;
   background: #FFFFFF;
   border-top: 1px solid #ECEEF8;
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   justify-content: space-between;
   z-index: 900;
-  padding: 0 4px;
-  padding-bottom: env(safe-area-inset-bottom);
+  padding: 8px 4px calc(14px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.03);
 }
 
@@ -523,7 +522,6 @@ textarea.form-control {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding-top: 9px;
   color: #71738B;
   font-size: 10px;
   font-weight: 600;
@@ -533,11 +531,12 @@ textarea.form-control {
   min-width: 0;
   text-align: center;
   transition: color 0.15s ease;
+  gap: 2px;
 }
 
 .nav-tab-item span {
   font-size: 9.5px;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.01em;
   display: block;
 }
@@ -553,7 +552,6 @@ textarea.form-control {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 3px;
   flex-shrink: 0;
 }
 
