@@ -160,43 +160,11 @@ html, body {
   }
 }
 
-/* iOS 18 Top Status Bar */
-.device-status-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 28px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-primary);
-  z-index: 1000;
-  pointer-events: none;
-}
-
-.device-dynamic-island {
-  position: absolute;
-  top: 9px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 118px;
-  height: 28px;
-  background: #000000;
-  border-radius: 20px;
-  z-index: 1001;
-  pointer-events: none;
-  box-shadow: 0 1px 3px rgba(255, 255, 255, 0.12);
-}
-
 .device-screen-scroll {
   flex: 1;
   overflow-y: auto;
   scrollbar-width: none;
-  padding-top: 44px; /* Clearance for Dynamic Island */
+  padding-top: 0;
   padding-bottom: 74px; /* Clearance for Bottom Bar */
 }
 

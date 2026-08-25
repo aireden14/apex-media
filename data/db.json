@@ -74,6 +74,26 @@
   },
   "campaigns": [
     {
+      "id": "c_1787673023780",
+      "display_id": "949",
+      "name": "Magnum Live Client",
+      "status": "pending",
+      "status_label_ru": "На модерации",
+      "used_hours": 0,
+      "total_hours": 10,
+      "hours_progress_pct": 0,
+      "planned_hours_daily": 8,
+      "budget_used": 0,
+      "budget_total": 150000,
+      "description": "",
+      "video_filename": "promo_qazapex.mp4",
+      "video_size": "42.7 МБ",
+      "cover_filename": "cover_preview.png",
+      "store_name": "Magnum (АФМ)",
+      "zone_name": "Молочный отдел",
+      "created_at": "2026-08-25 15:50:23"
+    },
+    {
       "id": "c_1787671953084",
       "display_id": "979",
       "name": "Test Magnum Ad",
