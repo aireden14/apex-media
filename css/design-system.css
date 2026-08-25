@@ -1,0 +1,259 @@
+/* ==========================================================================
+   ApexMedia Design System — Apple Liquid Glass & Native iOS Vibe
+   Based on _docs/LIQUID_GLASS_DESIGN_CODE.md & Workspace Design Standards
+   Brand Signature: Powered by @Denrech (https://t.me/Denrech)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  /* Apple & Apex Brand Palette */
+  --primary: #4F38F0;
+  --primary-hover: #432DE0;
+  --primary-active: #351FCB;
+  --primary-soft: #F0EDFE;
+  --primary-subtle: rgba(79, 56, 240, 0.08);
+  --primary-glow: rgba(79, 56, 240, 0.28);
+  --primary-gradient: linear-gradient(135deg, #5B40F5 0%, #432AD8 100%);
+  --primary-gradient-glow: linear-gradient(135deg, #7052FF 0%, #4D2FE6 100%);
+
+  /* UI Canvas & Liquid Glass Surface (Light Theme) */
+  --bg-page: #0A0C16;
+  --bg-app: #F7F7FD;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-subtle: #F2F3FA;
+  --bg-input: #F8F8FD;
+  --bg-modal: #FFFFFF;
+
+  /* Typography Colors */
+  --text-primary: #121326;
+  --text-secondary: #5E6078;
+  --text-muted: #8E91AA;
+  --text-inverse: #FFFFFF;
+
+  /* Liquid Glass Borders & Inset Light Highlights */
+  --border-color: #E8EAF4;
+  --border-subtle: #F1F3FB;
+  --border-glass: rgba(255, 255, 255, 0.85);
+  --border-focus: #4F38F0;
+
+  /* Status Colors */
+  --status-pending: #F59E0B;
+  --status-pending-bg: #FFF5DD;
+  --status-pending-text: #B45309;
+
+  --status-active: #10B981;
+  --status-active-bg: #D1FAE5;
+  --status-active-text: #047857;
+
+  --status-paused: #3B82F6;
+  --status-paused-bg: #DBEAFE;
+  --status-paused-text: #1D4ED8;
+
+  /* Squircles & Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Liquid Glass Multi-Layer Shadows */
+  --shadow-xs: 0 1px 3px rgba(18, 19, 38, 0.03);
+  --shadow-card: 0 4px 20px rgba(79, 56, 240, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 10px 30px rgba(79, 56, 240, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 20px 50px rgba(20, 24, 50, 0.16);
+
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'SF Pro Display', sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg-page: #05060C;
+  --bg-app: #0D0E1C;
+  --bg-surface: #14162C;
+  --bg-card: #161830;
+  --bg-card-subtle: #1D203C;
+  --bg-input: #191B35;
+  --bg-modal: #181A34;
+
+  --text-primary: #F4F5FD;
+  --text-secondary: #9DA1C0;
+  --text-muted: #6C7092;
+
+  --border-color: #262947;
+  --border-subtle: #1E213B;
+  --border-glass: rgba(255, 255, 255, 0.08);
+
+  --primary-soft: rgba(79, 56, 240, 0.2);
+  --status-pending-bg: rgba(245, 158, 11, 0.2);
+  --status-pending-text: #FDE68A;
+  --status-active-bg: rgba(16, 185, 129, 0.2);
+  --status-active-text: #A7F3D0;
+  --status-paused-bg: rgba(59, 130, 246, 0.2);
+  --status-paused-text: #BFDBFE;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.45;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 12px 80px;
+  background-image: 
+    radial-gradient(circle at 50% 12%, rgba(86, 54, 232, 0.22) 0%, transparent 60%),
+    radial-gradient(circle at 15% 85%, rgba(46, 91, 245, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+}
+
+/* Luxury iPhone 16 Device Shell */
+.device-shell {
+  width: 100%;
+  max-width: 416px;
+  height: 854px;
+  background: var(--bg-app);
+  border-radius: 50px;
+  border: 11px solid #1C1E32;
+  box-shadow: 
+    0 25px 80px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 0 60px rgba(79, 56, 240, 0.25);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 480px) {
+  html, body {
+    padding: 0;
+    background: var(--bg-app);
+    background-image: none;
+  }
+  .device-shell {
+    max-width: 100%;
+    height: 100vh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .device-status-bar, .device-dynamic-island {
+    display: none;
+  }
+  .device-screen-scroll {
+    padding-top: env(safe-area-inset-top, 0px) !important;
+  }
+}
+
+/* iOS 18 Top Status Bar */
+.device-status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.device-dynamic-island {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 118px;
+  height: 28px;
+  background: #000000;
+  border-radius: 20px;
+  z-index: 1001;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(255, 255, 255, 0.12);
+}
+
+.device-screen-scroll {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding-top: 44px; /* Clearance for Dynamic Island */
+  padding-bottom: 74px; /* Clearance for Bottom Bar */
+}
+
+.device-screen-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Floating Switcher Toolbar (Top Right of Desktop Screen) */
+.floating-tool-bar {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  background: rgba(18, 20, 36, 0.92);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 99999;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 900px) {
+  .floating-tool-bar {
+    display: none; /* Never obscure mobile app surface */
+  }
+}
+
+.tool-bar-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tool-bar-btn:hover, .tool-bar-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 14px var(--primary-glow);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

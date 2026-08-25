@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ApexMedia — Реклама на тележках</title>
+  <link rel="icon" type="image/png" href="./assets/apex-mark.png">
+  
+  <link rel="stylesheet" href="./css/design-system.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/screens.css">
+</head>
+<body>
+
+  <!-- Floating Demo Toolbar (iPhone Frame / Theme) -->
+  <div class="floating-tool-bar">
+    <button class="tool-bar-btn active" id="btn-toggle-frame" onclick="app.toggleFrame()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+      iPhone 16 Frame
+    </button>
+    <button class="tool-bar-btn" onclick="app.toggleTheme()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      Тема
+    </button>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Loading Modal Overlay (Matches Photo 3) -->
+  <div id="loading-modal" class="loading-center-modal">
+    <div class="loading-modal-card">
+      <div class="spinner-circle-thick"></div>
+      <div style="font-size: 15px; font-weight: 700; color: #111326; margin-top: 4px;">Идёт загрузка,<br>подождите...</div>
+    </div>
+  </div>
+
+  <!-- Luxury iPhone 16 Device Frame -->
+  <div class="device-shell" id="app-shell">
+    
+    <!-- iOS Status Bar -->
+    <div class="device-status-bar">
+      <span>9:41</span>
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M1 8h2v3H1V8zm4-3h2v6H5V5zm4-3h2v9H9V2zm4-2h2v11h-2V0z"/></svg>
+        <svg width="15" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+        <svg width="22" height="11" viewBox="0 0 24 12" fill="currentColor"><rect x="1" y="1" width="19" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="13" height="6" rx="1.5"/><path d="M21 4.5v3a1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5z"/></svg>
+      </div>
+    </div>
+
+    <!-- Dynamic Island Notch -->
+    <div class="device-dynamic-island"></div>
+
+    <div class="device-screen-scroll">
+      
+      <!-- Top Sticky App Bar (Photo 1 Header) -->
+      <header style="position: sticky; top: 0; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; z-index: 100;">
+        <div style="display: flex; align-items: center; gap: 10px; cursor: pointer;" onclick="app.navigateTo('screen-placements')">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M14 2L2 26H9L14 15L19 26H26L14 2Z" fill="url(#logo_g)"/>
+            <defs>
+              <linearGradient id="logo_g" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7357FF"/>
+                <stop offset="1" stop-color="#4F38F0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span style="font-family: var(--font-heading); font-weight: 800; font-size: 19px; color: var(--text-primary); letter-spacing: -0.01em;">Apex Media</span>
+        </div>
+
+        <button class="btn-icon-plain" onclick="app.refreshData()" title="Обновить">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F38F0" stroke-width="2.2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+      </header>
+
+      <div class="app-screen-content">
+
+        <!-- ===============================================================
+             SCREEN 1: Placements — Размещения (Matches Photo 1 1:1)
+             =============================================================== -->
+        <section id="screen-placements" class="screen-view active">
+          <h1 class="placements-hero-title" style="margin-top: 6px;">Размещения</h1>
+          <h2 class="placements-hero-sub">Купить рекламу</h2>
+          <p class="placements-hero-desc">
+            Пополните баланс и выберите локацию —<br>мы покажем вашу рекламу нужной аудитории.
+          </p>
+
+          <!-- Card 1: Top up (Photo 1) -->
+          <div class="action-card-main" onclick="app.navigateTo('screen-tariffs')">
+            <div class="action-icon-box purple">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="3"/><line x1="1" y1="10" x2="23" y2="10"/><circle cx="18" cy="15" r="1.5" fill="#FFFFFF"/></svg>
+            </div>
+            <div class="action-card-text">
+              <h3>Пополнить баланс</h3>
+              <p>Выберите тарифный пакет и пополните баланс для запуска рекламы.</p>
+              <div class="action-card-amounts-chip">100 000 ₸, 350 000 ₸ или 1 000 000 ₸</div>
+            </div>
+            <div class="action-card-arrow">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+
+          <!-- Card 2: Buy location (Photo 1) -->
+          <div class="action-card-main" onclick="app.navigateTo('screen-new-campaign')">
+            <div class="action-icon-box orange">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="#FFFFFF"/></svg>
+            </div>
+            <div class="action-card-text">
+              <h3>Купить локацию</h3>
+              <p>Выберите зону и оплатите эфирное время. Показы начнутся сразу после оплаты.</p>
+            </div>
+            <div class="action-card-arrow">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+          </div>
+
+          <!-- How It Works (Photo 1) -->
+          <div style="margin-top: 24px;">
+            <div class="section-headline-sm">Как это работает</div>
+            <div class="how-it-works-grid">
+              <div class="how-it-works-card">
+                <div class="how-header-row">
+                  <span class="how-number-circle">1</span>
+                  <div class="how-icon-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                  </div>
+                </div>
+                <div class="how-title">Пополните баланс</div>
+                <div class="how-desc">Выберите подходящий тариф и пополните счёт.</div>
+              </div>
+
+              <div class="how-it-works-card">
+                <div class="how-header-row">
+                  <span class="how-number-circle">2</span>
+                  <div class="how-icon-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </div>
+                </div>
+                <div class="how-title">Выберите зону</div>
+                <div class="how-desc">Укажите нужную зону и продолжительность.</div>
+              </div>
+
+              <div class="how-it-works-card">
+                <div class="how-header-row">
+                  <span class="how-number-circle">3</span>
+                  <div class="how-icon-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  </div>
+                </div>
+                <div class="how-title">Запустите кампанию</div>
+                <div class="how-desc">Оплатите — и ваша реклама начнёт работать.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Popular Zones (Photo 1) -->
+          <div style="margin-top: 6px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span class="section-headline-sm" style="margin-bottom:0;">Популярные зоны</span>
+              <a href="#" onclick="app.navigateTo('screen-new-campaign')" style="font-size: 13px; color: var(--primary); font-weight: 600; text-decoration:none;">Все зоны &gt;</a>
+            </div>
+            <div class="popular-zones-list">
+              <div class="popular-zone-chip purple" onclick="app.navigateTo('screen-new-campaign')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Кассы
+              </div>
+              <div class="popular-zone-chip blue" onclick="app.navigateTo('screen-new-campaign')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2h8v4H8zM6 6h12v16H6z"/></svg>
+                Молочка
+              </div>
+              <div class="popular-zone-chip orange" onclick="app.navigateTo('screen-new-campaign')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+                Напитки
+              </div>
+            </div>
+          </div>
+
+          <div class="denrech-signature">
+            Powered by <a href="https://t.me/Denrech" target="_blank" rel="noopener noreferrer">@Denrech</a>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SCREEN 2: Campaign Detail (Matches Photo 2 1:1)
+             =============================================================== -->
+        <section id="screen-campaign-detail" class="screen-view">
+          <div class="screen-header-top" style="margin-bottom: 6px;">
+            <button class="btn-icon-plain" onclick="app.navigateTo('screen-materials')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F38F0" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div></div>
+          </div>
+
+          <div class="campaign-detail-header-row">
+            <div>
+              <h1 class="campaign-title-lg">QAZApex</h1>
+              <span class="badge-id-chip">ID:214</span>
+            </div>
+            <div class="badge-status-yellow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              На модерации
+            </div>
+          </div>
+
+          <div class="card-white" style="margin-top: 14px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Использование пакета</div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 12px; height: 12px; border-radius: 50%; background: #4F38F0; flex-shrink: 0;"></div>
+              <div style="flex:1; height: 6px; background: #E8E8F0; border-radius: 3px; position: relative;">
+                <div style="width: 0%; height: 100%; background: #4F38F0; border-radius: 3px;"></div>
+              </div>
+              <span style="font-size: 13px; font-weight: 700; color: #4F38F0;">0%</span>
+            </div>
+            <div style="font-size: 13px; color: var(--text-secondary); margin-top: 8px;">
+              <strong style="color: var(--text-primary);">130 / 200</strong> Использовано часов
+            </div>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Видео на тележке</div>
+            <div class="video-player-container">
+              <canvas id="detail-player-canvas" class="player-canvas-area"></canvas>
+              <div class="player-bottom-bar">
+                <button id="player-play-btn" class="player-btn-action">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </button>
+                <span id="player-time-display" class="player-timecode">00:00 / 00:30</span>
+                <div class="player-timeline-track">
+                  <div id="player-scrub-fill" class="player-timeline-fill"></div>
+                </div>
+                <button class="player-btn-action" style="margin-left: 4px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+                <button class="player-btn-action">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px;">Обложка</div>
+            <div style="border-radius: 18px; overflow: hidden; height: 145px; border: 1px solid #E8EAF4; box-shadow: 0 4px 16px rgba(79, 56, 240, 0.04);">
+              <canvas id="cover-preview-canvas" style="width: 100%; height: 100%; display: block;"></canvas>
+            </div>
+          </div>
+
+          <div class="detail-actions-trio">
+            <button class="action-circle-item" onclick="app.showToast('Кампания находится на модерации', 'info')">
+              <div class="action-circle-icon purple">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+              <span>Пауза / Запуск</span>
+            </button>
+
+            <button class="action-circle-item" onclick="app.navigateTo('screen-new-campaign')">
+              <div class="action-circle-icon indigo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </div>
+              <span>Редактировать</span>
+            </button>
+
+            <button class="action-circle-item" onclick="app.deleteCurrentCampaign()">
+              <div class="action-circle-icon pink">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </div>
+              <span>Удалить</span>
+            </button>
+          </div>
+
+          <div class="card-white" style="margin-top: 10px;">
+            <div style="font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px;">Описание компании</div>
+            <div class="info-row-item">
+              <div class="info-row-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <span>Магазин:</span>
+              </div>
+              <div class="info-row-right">Magnum (АФМ)</div>
+            </div>
+
+            <div class="info-row-item">
+              <div class="info-row-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Зона показа:</span>
+              </div>
+              <div class="info-row-right">aoa</div>
+            </div>
+
+            <div class="info-row-item">
+              <div class="info-row-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Дата создания:</span>
+              </div>
+              <div class="info-row-right" style="font-size: 12px; color: var(--text-secondary); font-weight: 500;">2026-08-22 12:14:08.188</div>
+            </div>
+          </div>
+
+          <div class="denrech-signature">
+            Powered by <a href="https://t.me/Denrech" target="_blank" rel="noopener noreferrer">@Denrech</a>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SCREEN 3: New Campaign Form (Matches Photo 3 1:1)
+             =============================================================== -->
+        <section id="screen-new-campaign" class="screen-view">
+          <div class="screen-header-top">
+            <button class="btn-icon-plain" onclick="app.navigateTo('screen-placements')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F38F0" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="screen-header-title">Новая кампания</div>
+            <div style="width: 24px;"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Название кампании <span class="req">*</span></label>
+            <input type="text" id="nc-title" class="form-control" value="QAZApex">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Запланированное количество часов показов <span class="req">*</span></label>
+            <div class="form-control-wrap has-prefix-icon">
+              <span class="input-prefix-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <input type="number" id="nc-hours" class="form-control" value="8">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Лимит по финансам <span class="req">*</span></label>
+            <div class="form-control-wrap has-prefix-icon">
+              <span class="input-prefix-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              </span>
+              <input type="text" id="nc-budget" class="form-control" value="100 000 ₸">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Описание</label>
+            <textarea class="form-control" placeholder="Пример">Пример</textarea>
+            <div class="char-counter">6/1000</div>
+          </div>
+
+          <div class="form-group" style="margin-top: 18px;">
+            <label class="form-label">Видеоматериал <span class="req">*</span></label>
+            <div class="upload-status-box">
+              <div class="upload-icon-square" style="background: #3B28E6; color: #FFFFFF; flex-direction:column; gap:2px; font-size:10px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>MP4</span>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size: 13px; font-weight: 700; color: #10B981; display:flex; align-items:center; gap:4px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  Видео загружено
+                </div>
+                <div style="font-size: 12px; color: var(--text-secondary); margin-top:2px;">promo_qazapex.mp4</div>
+                <div style="font-size: 11px; color: var(--text-muted);">42.7 МБ</div>
+              </div>
+              <button class="btn-icon-plain" style="color: #6C6F87;" onclick="app.showToast('Файл удален', 'info')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted); line-height: 1.35; margin-top: 8px;">
+              Поддерживаются форматы: MP4, MOV, AVI, MKV, WEBM, 3GP, WMV, FLV и др. Длительность — до 15 секунд, размер файла — до 100 МБ.
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 18px;">
+            <label class="form-label">Обложка кампании <span class="req">*</span></label>
+            <div class="upload-status-box dashed-loading" style="flex-direction: column; align-items: flex-start;">
+              <div style="display: flex; align-items: center; gap: 12px; width: 100%;">
+                <div class="upload-icon-square" style="background: #F3EEFF; color: var(--primary);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size: 13px; font-weight: 700; color: var(--primary);">Загрузка...</div>
+                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">6.2 МБ из 8.4 МБ (74%)</div>
+                </div>
+                <button class="btn-icon-plain" style="color: #6C6F87;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <div style="width: 100%; height: 5px; background: #EAE8FC; border-radius: 3px; margin-top: 8px;">
+                <div style="width: 74%; height: 100%; background: #4F38F0; border-radius: 3px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <div class="form-label">Превью объявления</div>
+            <div style="border-radius: 18px; overflow: hidden; height: 140px; border: 1px solid #E8EAF4;">
+              <canvas id="new-campaign-preview-canvas" style="width: 100%; height: 100%; display: block;"></canvas>
+            </div>
+          </div>
+
+          <button id="btn-submit-campaign" class="btn btn-primary" style="margin-top: 24px;" onclick="app.submitNewCampaign()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Отправить на модерацию
+          </button>
+
+          <div class="denrech-signature">
+            Powered by <a href="https://t.me/Denrech" target="_blank" rel="noopener noreferrer">@Denrech</a>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SCREEN 4: Home — Общая статистика
+             =============================================================== -->
+        <section id="screen-home" class="screen-view">
+          <div class="screen-header-top">
+            <h1 class="screen-header-title">Общая статистика</h1>
+            <button class="btn-icon-plain" onclick="app.refreshData()" title="Обновить">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F38F0" stroke-width="2.2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+          </div>
+
+          <div style="background: linear-gradient(135deg, #4A2BD9 0%, #351CBD 100%); border-radius: 22px; padding: 20px; color: #FFFFFF; margin-bottom: 18px; box-shadow: 0 10px 30px rgba(53, 28, 189, 0.28);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+              <span style="font-size: 13px; font-weight: 600; opacity: 0.9;">Показов всего в магазине</span>
+              <span style="font-size: 11px; font-weight: 700; background: rgba(16, 185, 129, 0.3); color: #34D399; padding: 3px 8px; border-radius: 12px; border: 1px solid rgba(52, 211, 153, 0.4);">● LIVE</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;">
+              <div>
+                <div style="font-size: 22px; font-weight: 800; font-family: var(--font-heading);">14 850</div>
+                <div style="font-size: 12px; opacity: 0.8;">Сегодня</div>
+              </div>
+              <div>
+                <div style="font-size: 22px; font-weight: 800; font-family: var(--font-heading);">89 420</div>
+                <div style="font-size: 12px; opacity: 0.8;">Неделя</div>
+              </div>
+              <div>
+                <div style="font-size: 22px; font-weight: 800; font-family: var(--font-heading);">358 100</div>
+                <div style="font-size: 12px; opacity: 0.8;">Месяц</div>
+              </div>
+              <div>
+                <div style="font-size: 22px; font-weight: 800; font-family: var(--font-heading);">1 240 500</div>
+                <div style="font-size: 12px; opacity: 0.8;">Всего</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-white">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+              <strong style="font-size: 15px;">Статистика за 8 дней</strong>
+              <span style="font-size: 11px; color: var(--text-muted);">по дням месяца</span>
+            </div>
+            <div style="display: flex; align-items: flex-end; justify-content: space-between; height: 100px; gap: 6px; padding-bottom: 6px; border-bottom: 1px dashed #E8E8F0;">
+              <div style="flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;"><div style="width:100%; max-width:24px; height:45%; background:#EEECFE; border-radius:4px;"></div><span style="font-size:10px; color:#9597AC; margin-top:4px;">18</span></div>
+              <div style="flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;"><div style="width:100%; max-width:24px; height:52%; background:#EEECFE; border-radius:4px;"></div><span style="font-size:10px; color:#9597AC; margin-top:4px;">19</span></div>
+              <div style="flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;"><div style="width:100%; max-width:24px; height:62%; background:#EEECFE; border-radius:4px;"></div><span style="font-size:10px; color:#9597AC; margin-top:4px;">20</span></div>
+              <div style="flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;"><div style="width:100%; max-width:24px; height:58%; background:#EEECFE; border-radius:4px;"></div><span style="font-size:10px; color:#9597AC; margin-top:4px;">21</span></div>
+              <div style="flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;"><div style="width:100%; max-width:24px; height:74%; background:#EEECFE; border-radius:4px;"></div><span style="font-size:10px; color:#9597AC; margin-top:4px;">22</span></div>
+              <div style="flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;"><div style="width:100%; max-width:24px; height:92%; background:#EEECFE; border-radius:4px;"></div><span style="font-size:10px; color:#9597AC; margin-top:4px;">23</span></div>
+              <div style="flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;"><div style="width:100%; max-width:24px; height:84%; background:#EEECFE; border-radius:4px;"></div><span style="font-size:10px; color:#9597AC; margin-top:4px;">24</span></div>
+              <div style="flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end;"><div style="width:100%; max-width:24px; height:100%; background:#4F38F0; border-radius:4px;"></div><span style="font-size:10px; color:#4F38F0; font-weight:700; margin-top:4px;">25</span></div>
+            </div>
+          </div>
+
+          <div class="card-white" style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+              <div style="font-weight: 700; font-size: 15px;">Тележек: 48</div>
+              <div style="font-size: 12px; color: var(--text-muted);">Magnum (АФМ)</div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <span style="background: #D1FAE5; color: #047857; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 12px;">● Онлайн: 42</span>
+              <span style="background: #F3F4F6; color: #4B5563; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 12px;">Офлайн: 6</span>
+            </div>
+          </div>
+
+          <div class="denrech-signature">
+            Powered by <a href="https://t.me/Denrech" target="_blank" rel="noopener noreferrer">@Denrech</a>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SCREEN 5: Materials — Рекламные материалы
+             =============================================================== -->
+        <section id="screen-materials" class="screen-view">
+          <div class="screen-header-top">
+            <h1 class="screen-header-title">Рекламные материалы</h1>
+            <button class="btn-icon-plain" onclick="app.navigateTo('screen-new-campaign')">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F38F0" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+
+          <div class="card-white" style="cursor: pointer;" onclick="app.navigateTo('screen-campaign-detail')">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+              <span class="badge-status-yellow">На модерации</span>
+              <span class="badge-id-chip">ID:214</span>
+            </div>
+            <div style="display: flex; gap: 12px;">
+              <div style="width: 84px; height: 58px; border-radius: 12px; background: linear-gradient(135deg, #E6DCFE 0%, #BCAAFB 100%); display:flex; align-items:center; justify-content:center; color:#4F38F0; font-size:12px; font-weight:800; border:1px solid #E4D7FC;">▲ APEX</div>
+              <div style="flex:1;">
+                <strong style="font-size: 15px; display:block;">QAZApex</strong>
+                <span style="font-size: 12px; color: var(--text-secondary);">Magnum (АФМ) • Молочка</span>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">0 / 200 часов (0%)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-white" style="cursor: pointer;" onclick="app.showToast('Кампания активна', 'success')">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+              <span style="background: #D1FAE5; color: #047857; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 12px;">● Активна</span>
+              <span class="badge-id-chip">ID:198</span>
+            </div>
+            <div style="display: flex; gap: 12px;">
+              <div style="width: 84px; height: 58px; border-radius: 12px; background: linear-gradient(135deg, #FFE4E4 0%, #FECACA 100%); display:flex; align-items:center; justify-content:center; color:#DC2626; font-size:11px; font-weight:800; border:1px solid #FED7D7;">COLA</div>
+              <div style="flex:1;">
+                <strong style="font-size: 15px; display:block;">Coca-Cola Summer</strong>
+                <span style="font-size: 12px; color: var(--text-secondary);">Magnum Mega Park • Напитки</span>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">120 / 200 часов (60%)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="denrech-signature">
+            Powered by <a href="https://t.me/Denrech" target="_blank" rel="noopener noreferrer">@Denrech</a>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SCREEN 6: Analytics — Аналитика показов
+             =============================================================== -->
+        <section id="screen-analytics" class="screen-view">
+          <div class="screen-header-top">
+            <h1 class="screen-header-title">Аналитика показов</h1>
+            <button class="btn-icon-plain" onclick="app.refreshData()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F38F0" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </button>
+          </div>
+
+          <div class="period-switch-group">
+            <button class="period-switch-btn" onclick="app.setPeriod(this, '7d')">7 дней</button>
+            <button class="period-switch-btn" onclick="app.setPeriod(this, '30d')">30 дней</button>
+            <button class="period-switch-btn active" onclick="app.setPeriod(this, 'all')">Все время</button>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px;">
+            <div class="card-white" style="margin-bottom: 0;">
+              <div style="color: var(--primary); margin-bottom: 6px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div style="font-size: 20px; font-weight: 800; font-family: var(--font-heading);" id="an-stat-today">14 850</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Показов сегодня</div>
+            </div>
+
+            <div class="card-white" style="margin-bottom: 0;">
+              <div style="color: #10B981; margin-bottom: 6px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </div>
+              <div style="font-size: 20px; font-weight: 800; font-family: var(--font-heading);" id="an-stat-week">89 420</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Показов за неделю</div>
+            </div>
+          </div>
+
+          <div style="background: linear-gradient(135deg, #4A2BD9 0%, #351CBD 100%); border-radius: 22px; padding: 20px; color: #FFFFFF; margin-bottom: 18px; box-shadow: 0 10px 30px rgba(53, 28, 189, 0.28);">
+            <div style="font-size: 12px; opacity: 0.85; margin-bottom: 4px;">Суммарный охват за все время</div>
+            <div style="font-size: 32px; font-weight: 800; font-family: var(--font-heading); letter-spacing: -0.02em;" id="an-stat-total">1 240 500</div>
+            <div style="font-size: 12px; color: #34D399; font-weight: 700; margin-top: 4px;">▲ +18.4% прирост аудитории</div>
+          </div>
+
+          <div class="section-headline-sm">Расход бюджета кампаний</div>
+          
+          <div class="card-white" style="margin-bottom: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <strong style="font-size: 14px;">Coca-Cola Summer Vibes</strong>
+              <span style="font-size: 12px; font-weight: 700; color: var(--primary);">280 000 ₸ / 350 000 ₸</span>
+            </div>
+            <div style="width: 100%; height: 6px; background: #E8E8F0; border-radius: 3px;">
+              <div style="width: 80%; height: 100%; background: #4F38F0; border-radius: 3px;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 6px;">
+              <span>120 из 200 часов</span>
+              <span>80% освоено</span>
+            </div>
+          </div>
+
+          <div class="denrech-signature">
+            Powered by <a href="https://t.me/Denrech" target="_blank" rel="noopener noreferrer">@Denrech</a>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SCREEN 7: Profile — Профиль
+             =============================================================== -->
+        <section id="screen-profile" class="screen-view">
+          <div class="screen-header-top">
+            <h1 class="screen-header-title">Профиль</h1>
+          </div>
+
+          <div class="card-white" style="display: flex; align-items: center; gap: 14px;">
+            <div style="width: 54px; height: 54px; border-radius: 50%; background: var(--primary-gradient); color: #fff; font-size: 20px; font-weight: 800; display: flex; align-items: center; justify-content: center;">A</div>
+            <div style="flex:1;">
+              <strong style="font-size: 16px;">ТОО "Apex Commerce"</strong>
+              <div style="font-size: 13px; color: var(--text-muted);">media@qazapex.kz</div>
+              <div style="font-size: 13px; color: var(--primary); font-weight: 700; margin-top: 2px;">Баланс: 450 000 ₸</div>
+            </div>
+          </div>
+
+          <div class="card-white" style="padding: 6px 18px;">
+            <div class="info-row-item" style="cursor: pointer;" onclick="app.navigateTo('screen-tariffs')">
+              <span>Тарифные пакеты</span>
+              <span style="color: var(--text-muted);">&gt;</span>
+            </div>
+            <div class="info-row-item" style="cursor: pointer;" onclick="app.showToast('Договор №1042-АМ скачан', 'success')">
+              <span>Договор и акты (PDF)</span>
+              <span style="color: var(--text-muted);">&gt;</span>
+            </div>
+            <div class="info-row-item" style="cursor: pointer;" onclick="app.toggleTheme()">
+              <span>Тема (Светлая / Тёмная)</span>
+              <span>🌓</span>
+            </div>
+          </div>
+
+          <div class="denrech-signature">
+            Powered by <a href="https://t.me/Denrech" target="_blank" rel="noopener noreferrer">@Denrech</a>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SCREEN 8: Tariffs — Тарифы
+             =============================================================== -->
+        <section id="screen-tariffs" class="screen-view">
+          <div class="screen-header-top">
+            <button class="btn-icon-plain" onclick="app.navigateTo('screen-placements')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F38F0" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="screen-header-title">Тарифные пакеты</div>
+            <div style="width: 24px;"></div>
+          </div>
+
+          <div class="card-white" style="border: 2px solid #4F38F0; position: relative;">
+            <span style="position: absolute; top: 14px; right: 14px; background: #4F38F0; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px;">ХИТ</span>
+            <strong style="font-size: 18px; color: #4F38F0;">Пакет «Бизнес»</strong>
+            <div style="font-size: 26px; font-weight: 800; font-family: var(--font-heading); margin: 6px 0;">350 000 ₸</div>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">200 + 30 бонусных часов показов, до 3 зон в супермаркетах Magnum.</p>
+            <button class="btn btn-primary" onclick="app.topUp(350000)">Пополнить через Kaspi Pay</button>
+          </div>
+
+          <div class="card-white" style="margin-top: 14px;">
+            <strong style="font-size: 18px;">Пакет «Старт»</strong>
+            <div style="font-size: 26px; font-weight: 800; font-family: var(--font-heading); margin: 6px 0;">100 000 ₸</div>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">50 часов показов в 1 выбранной зоне супермаркета.</p>
+            <button class="btn btn-secondary" onclick="app.topUp(100000)">Пополнить 100 000 ₸</button>
+          </div>
+
+          <div class="denrech-signature">
+            Powered by <a href="https://t.me/Denrech" target="_blank" rel="noopener noreferrer">@Denrech</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         PHOTO 1: Bottom Navigation Bar (Strict Symmetrical Icons)
+         =================================================================== -->
+    <nav class="mobile-bottom-bar">
+      <!-- 1. Главная -->
+      <div class="nav-tab-item" data-tab="screen-home" onclick="app.navigateTo('screen-home')">
+        <div class="nav-tab-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+            <polyline points="9 21 9 12 15 12 15 21"/>
+          </svg>
+        </div>
+        <span>Главная</span>
+      </div>
+
+      <!-- 2. Рекламные материалы -->
+      <div class="nav-tab-item" data-tab="screen-materials" onclick="app.navigateTo('screen-materials')">
+        <div class="nav-tab-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3.5"/>
+            <line x1="7" y1="4" x2="7" y2="7.5"/>
+            <line x1="17" y1="4" x2="17" y2="7.5"/>
+            <polygon points="10 9.5 15.5 12 10 14.5 10 9.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <span>Рекламные<br>материалы</span>
+      </div>
+
+      <!-- 3. Размещения -->
+      <div class="nav-tab-item active" data-tab="screen-placements" onclick="app.navigateTo('screen-placements')">
+        <div class="nav-tab-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <line x1="12" y1="7.5" x2="12" y2="16.5"/>
+            <line x1="7.5" y1="12" x2="16.5" y2="12"/>
+          </svg>
+        </div>
+        <span>Размещения</span>
+      </div>
+
+      <!-- 4. Аналитика -->
+      <div class="nav-tab-item" data-tab="screen-analytics" onclick="app.navigateTo('screen-analytics')">
+        <div class="nav-tab-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="21 7 13 15 8 10 3 15"/>
+            <polyline points="15 7 21 7 21 13"/>
+          </svg>
+        </div>
+        <span>Аналитика</span>
+      </div>
+
+      <!-- 5. Профиль -->
+      <div class="nav-tab-item" data-tab="screen-profile" onclick="app.navigateTo('screen-profile')">
+        <div class="nav-tab-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <span>Профиль</span>
+      </div>
+    </nav>
+
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
